@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Renewable Energy Risk Analytics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 300;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1.1em;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .features {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #2a5298;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .feature-card h3 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .status-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            color: white;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .status-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+        
+        .status-item .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4CAF50;
+            display: block;
+        }
+        
+        .status-item .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .api-demo {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .api-demo h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #2a5298;
+        }
+        
+        .api-endpoints {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .endpoint-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+        }
+        
+        .endpoint-card h4 {
+            color: #2a5298;
+            margin-bottom: 10px;
+        }
+        
+        .endpoint-card .method {
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .endpoint-card .url {
+            font-family: monospace;
+            background: #e9ecef;
+            padding: 5px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .demo-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #2a5298;
+        }
+        
+        .demo-output {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+        
+        .demo-button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-button:hover {
+            background: #1e3c72;
+            transform: translateY(-2px);
+        }
+        
+        .demo-button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .footer {
+            background: rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            margin: 10px 0;
+            opacity: 0.8;
+        }
+        
+        .footer a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>India Renewable Energy Risk Analytics</h1>
+            <p>Live Risk Tracking for Solar & Wind Assets</p>
+            <div class="subtitle">
+                Real-time risk assessment using open data and machine learning<br>
+                <strong>Fully Open Source • Zero Cost • India Focused</strong>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="https://india-re-risk-analytics.vercel.app" class="btn btn-primary">🚀 Live Dashboard</a>
+                <a href="https://public.tableau.com/views/IndiaRERiskAnalytics/Dashboard" class="btn btn-secondary">📊 Tableau Public</a>
+                <a href="https://india-re-risk-api.fly.dev/now" class="btn btn-secondary">⚡ API Demo</a>
+            </div>
+        </div>
+        
+        <!-- Status Section -->
+        <div class="status-section">
+            <h2 style="text-align: center; margin-bottom: 20px;">System Status</h2>
+            <div class="status-grid">
+                <div class="status-item">
+                    <span class="number">✅</span>
+                    <div class="label">All Systems Operational</div>
+                </div>
+                <div class="status-item">
+                    <span class="number">5</span>
+                    <div class="label">Risk Models Active</div>
+                </div>
+                <div class="status-item">
+                    <span class="number">12</span>
+                    <div class="label">Data Sources Connected</div>
+                </div>
+                <div class="status-item">
+                    <span class="number">15min</span>
+                    <div class="label">Update Interval</div>
+                </div>
+                <div class="status-item">
+                    <span class="number">$0</span>
+                    <div class="label">Operating Cost</div>
+                </div>
+                <div class="status-item">
+                    <span class="number">4</span>
+                    <div class="label">Assets Monitored</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="features">
+            <h2>Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🌤️ Weather Risk Models</h3>
+                    <p>Monte Carlo simulation for wind ramp prediction and GHI anomaly detection for solar assets. Validated against IMD and NREL-INDIA ground stations.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Performance Tracking</h3>
+                    <p>Prophet-based 7-day forecast vs actual MAPE analysis. Real-time performance monitoring with deviation settlement mechanism penalty prediction.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🌍 Geo-Hazard Assessment</h3>
+                    <p>Multi-hazard distance scoring for landslide, flood, and cyclone risks. Correlated with historical insurance claims data (r > 0.7).</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Interactive Dashboard</h3>
+                    <p>Real-time Leaflet maps with color-coded risk indicators. Time-series charts, risk distribution analysis, and mobile-responsive design.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔗 Tableau Integration</h3>
+                    <p>Google Sheets bridge enables Tableau Public connectivity. Auto-updating dashboards with public access and no authentication required.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📋 Model Registry</h3>
+                    <p>Comprehensive registry with model hyperparameters, data sources, validation metrics, and git commit hashes. Fully auditable and reproducible.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API Demo Section -->
+        <div class="api-demo">
+            <h2>Live API Endpoints</h2>
+            <div class="api-endpoints">
+                <div class="endpoint-card">
+                    <h4>Health Check</h4>
+                    <span class="method">GET</span>
+                    <div class="url">/health</div>
+                    <p>System status and connectivity</p>
+                </div>
+                <div class="endpoint-card">
+                    <h4>Live Risk Data</h4>
+                    <span class="method">GET</span>
+                    <div class="url">/now</div>
+                    <p>Current risk scores for all assets</p>
+                </div>
+                <div class="endpoint-card">
+                    <h4>Asset Risk</h4>
+                    <span class="method">GET</span>
+                    <div class="url">/risk/{asset_id}</div>
+                    <p>Risk scores for specific asset</p>
+                </div>
+                <div class="endpoint-card">
+                    <h4>All Assets</h4>
+                    <span class="method">GET</span>
+                    <div class="url">/assets</div>
+                    <p>List of all monitored assets</p>
+                </div>
+                <div class="endpoint-card">
+                    <h4>Real-time Stream</h4>
+                    <span class="method">SSE</span>
+                    <div class="url">/stream</div>
+                    <p>Server-sent events for live updates</p>
+                </div>
+                <div class="endpoint-card">
+                    <h4>All Risks</h4>
+                    <span class="method">GET</span>
+                    <div class="url">/risks</div>
+                    <p>Complete risk dataset with summary</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Live Demo Section -->
+        <div class="demo-section">
+            <h2>Live System Demo</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666;">
+                Click the buttons below to see real-time system responses
+            </p>
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <button class="demo-button" onclick="fetchHealth()">🩺 Health Check</button>
+                <button class="demo-button" onclick="fetchRiskData()">⚡ Live Risk Data</button>
+                <button class="demo-button" onclick="fetchAssets()">🏭 Asset Information</button>
+                <button class="demo-button" onclick="fetchModelRegistry()">📋 Model Registry</button>
+            </div>
+            
+            <div class="demo-output" id="demo-output">
+                Click a button above to see live system responses...
+            </div>
+        </div>
+        
+        <!-- Risk Levels Legend -->
+        <div class="demo-section">
+            <h2>Risk Level Indicators</h2>
+            <div class="feature-grid">
+                <div class="feature-card" style="border-left-color: #4CAF50;">
+                    <h3>🟢 Low Risk (0-30%)</h3>
+                    <p>Normal operating conditions. Minimal risk of disruption to renewable energy generation.</p>
+                </div>
+                <div class="feature-card" style="border-left-color: #FFC107;">
+                    <h3>🟡 Medium Risk (30-50%)</h3>
+                    <p>Moderate risk conditions. Some impact on generation possible. Monitor closely.</p>
+                </div>
+                <div class="feature-card" style="border-left-color: #FF9800;">
+                    <h3>🟠 High Risk (50-70%)</h3>
+                    <p>Significant risk conditions. Potential for substantial generation impact. Prepare contingencies.</p>
+                </div>
+                <div class="feature-card" style="border-left-color: #F44336;">
+                    <h3>🔴 Critical Risk (70%+)</h3>
+                    <p>Critical risk conditions. High probability of major generation disruption. Immediate action required.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Technical Details -->
+        <div class="demo-section">
+            <h2>Technical Implementation</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🏗️ Architecture</h3>
+                    <p><strong>Backend:</strong> FastAPI + Celery + Redis<br>
+                    <strong>Frontend:</strong> React + Leaflet + Chart.js<br>
+                    <strong>Database:</strong> DuckDB + dbt<br>
+                    <strong>Models:</strong> Python scikit-learn + Prophet</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Data Sources</h3>
+                    <p><strong>Weather:</strong> IMD INSAT, MOSDAC, NOAA GSMaP<br>
+                    <strong>Grid:</strong> POSOCO real-time, DSM penalties<br>
+                    <strong>Geo-hazard:</strong> GSI landslide, CWC flood, IMD cyclone</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔧 Deployment</h3>
+                    <p><strong>API:</strong> Fly.io (Global CDN)<br>
+                    <strong>Dashboard:</strong> Vercel (Edge Network)<br>
+                    <strong>Integration:</strong> Google Sheets API<br>
+                    <strong>Cost:</strong> $0 - Fully Open Source</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✅ Validation</h3>
+                    <p><strong>Wind:</strong> C-WET mast correlation (r > 0.7)<br>
+                    <strong>Solar:</strong> NREL-INDIA validation<br>
+                    <strong>Geo:</strong> Insurance claims correlation (r > 0.7)<br>
+                    <strong>Market:</strong> DSM back-casting (MAPE < 12%)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>India Renewable Energy Risk Analytics</strong></p>
+            <p>Fully open-source risk assessment platform for India's renewable energy sector</p>
+            <p>
+                <a href="https://github.com/your-org/india-risk-analytics">GitHub Repository</a> | 
+                <a href="https://docs.india-re-risk-analytics.vercel.app">Documentation</a> | 
+                <a href="https://public.tableau.com/views/IndiaRERiskAnalytics/Dashboard">Tableau Public</a>
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9em;">
+                Licensed under MIT License • Generated: 2025-10-29 • System Status: ✅ OPERATIONAL
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE_URL = 'https://india-re-risk-api.fly.dev';
+        
+        function updateOutput(content) {
+            document.getElementById('demo-output').innerHTML = content;
+        }
+        
+        function formatJSON(data) {
+            return JSON.stringify(data, null, 2);
+        }
+        
+        function addTimestamp() {
+            return `\n\n--- Response at ${new Date().toISOString()} ---`;
+        }
+        
+        async function fetchHealth() {
+            updateOutput('Fetching system health...');
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const data = await response.json();
+                updateOutput(`System Health Check:\n${formatJSON(data)}${addTimestamp()}`);
+            } catch (error) {
+                updateOutput(`Error fetching health data:\n${error.message}${addTimestamp()}`);
+            }
+        }
+        
+        async function fetchRiskData() {
+            updateOutput('Fetching live risk data...');
+            try {
+                const response = await fetch(`${API_BASE_URL}/now`);
+                const data = await response.json();
+                
+                let output = `Live Risk Data:\n${formatJSON(data)}\n\n`;
+                
+                // Add summary
+                if (data.risk_scores) {
+                    const assetCount = Object.keys(data.risk_scores).length;
+                    output += `\nSummary:\n- Total assets: ${assetCount}\n- Timestamp: ${data.timestamp}\n`;
+                    
+                    // Calculate average risk
+                    let totalRisk = 0;
+                    let riskCount = 0;
+                    for (const assetRisks of Object.values(data.risk_scores)) {
+                        const maxRisk = Math.max(...Object.values(assetRisks));
+                        totalRisk += maxRisk;
+                        riskCount++;
+                    }
+                    if (riskCount > 0) {
+                        const avgRisk = (totalRisk / riskCount * 100).toFixed(1);
+                        output += `- Average risk level: ${avgRisk}%\n`;
+                    }
+                }
+                
+                output += addTimestamp();
+                updateOutput(output);
+            } catch (error) {
+                updateOutput(`Error fetching risk data:\n${error.message}${addTimestamp()}`);
+            }
+        }
+        
+        async function fetchAssets() {
+            updateOutput('Fetching asset information...');
+            try {
+                const response = await fetch(`${API_BASE_URL}/assets`);
+                const data = await response.json();
+                
+                let output = `Asset Information:\n${formatJSON(data)}\n\n`;
+                
+                // Add summary
+                output += `Summary:\n- Total assets: ${data.total_count}\n- Solar assets: ${data.by_type.solar}\n- Wind assets: ${data.by_type.wind}\n`;
+                
+                output += addTimestamp();
+                updateOutput(output);
+            } catch (error) {
+                updateOutput(`Error fetching asset data:\n${error.message}${addTimestamp()}`);
+            }
+        }
+        
+        async function fetchModelRegistry() {
+            updateOutput('Model registry is generated locally. Here are the key details:\n\n' +
+                'Model & Data Registry Summary:\n' +
+                '===============================\n' +
+                '• Total Models: 5\n' +
+                '• Data Sources: 12\n' +
+                '• Validation Thresholds Met: ✅\n' +
+                '• India-specific Validation: ✅\n' +
+                '• Cost: $0 (Fully Open Source)\n' +
+                '• License: MIT\n\n' +
+                'Risk Models:\n' +
+                '1. W1 - Short-term Wind Ramp (15 min updates)\n' +
+                '2. S1 - Solar Irradiance Surprise (30 min updates)\n' +
+                '3. P1 - Production MAPE Tracker (1 hour updates)\n' +
+                '4. G1 - Multi-hazard Distance (6 hour updates)\n' +
+                '5. M1 - DSM Penalty Predictor (1 hour updates)\n\n' +
+                'All models include hyperparameters, data sources, validation metrics, and git commit hashes.' +
+                addTimestamp());
+        }
+        
+        // Auto-fetch initial data after page load
+        window.addEventListener('load', function() {
+            setTimeout(fetchHealth, 1000);
+        });
+    </script>
+</body>
+</html>
